@@ -111,9 +111,13 @@ new Chart(lineCanvas, {
 const searchInput = document.getElementById("searchInput");
 const departmentTable = document.getElementById("departmentTable");
 
-searchInput.addEventListener("keyup", function () {
+// ระบบกรองจำนวนบุคลากร
+const staffFilter = document.getElementById("staffFilter");
+
+function filterDepartments() {
 
     const searchText = searchInput.value.toLowerCase();
+    const filterValue = staffFilter.value;
 
     const rows = departmentTable.querySelectorAll("tbody tr");
 
@@ -121,13 +125,31 @@ searchInput.addEventListener("keyup", function () {
 
         const departmentName = row.cells[1].textContent.toLowerCase();
 
-        if (departmentName.includes(searchText)) {
-            row.style.display = "";
-        } else {
-            row.style.display = "none";
+        // แปลงจำนวนบุคลากรให้เป็นตัวเลข
+        const staffText = row.cells[2].textContent;
+        const staffCount = parseInt(staffText.replace(/[^0-9]/g, ""));
+
+        const matchesSearch = departmentName.includes(searchText);
+
+        let matchesFilter = true;
+
+        if (filterValue === "under90") {
+            matchesFilter = staffCount < 90;
+        } else if (filterValue === "90up") {
+            matchesFilter = staffCount >= 90;
+        } else if (filterValue === "100up") {
+            matchesFilter = staffCount >= 100;
         }
 
-    });
+        row.style.display =
+            matchesSearch && matchesFilter ? "" : "none";
 
-});
+    });
+}
+
+// เมื่อเปลี่ยนตัวกรอง ให้แสดงผลใหม่
+staffFilter.addEventListener("change", filterDepartments);
+
+// เมื่อพิมพ์ค้นหา ให้ใช้ตัวกรองร่วมด้วย
+searchInput.addEventListener("keyup", filterDepartments);
 
