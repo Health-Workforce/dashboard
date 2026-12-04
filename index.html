@@ -4,97 +4,139 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard | ระบบสารสนเทศ</title>
+    <title>Dashboard | ระบบสารสนเทศองค์กร</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-    <!-- ส่วนหัวเว็บไซต์ -->
-    <header>
-        <h1>ระบบสารสนเทศองค์กร</h1>
-        <p>Dashboard แสดงข้อมูลภาพรวม</p>
-    </header>
+<div class="dashboard">
 
-    <!-- เมนูเว็บไซต์ -->
-    <nav>
-        <a href="#">หน้าหลัก</a>
+    <!-- เมนูด้านซ้าย -->
+    <aside class="sidebar">
+        <h2>MY DASHBOARD</h2>
+        <p class="menu-title">เมนูหลัก</p>
+
+        <a href="#" class="active">หน้าภาพรวม</a>
         <a href="#">ข้อมูลบุคลากร</a>
+        <a href="#">ข้อมูลหน่วยงาน</a>
         <a href="#">รายงานสถิติ</a>
-    </nav>
+        <a href="#">ตั้งค่าระบบ</a>
 
-    <!-- เนื้อหาหลัก -->
-    <main>
+        <div class="sidebar-footer">
+            ระบบสารสนเทศองค์กร
+        </div>
+    </aside>
 
-        <h2>ภาพรวมข้อมูล</h2>
+    <!-- พื้นที่เนื้อหาหลัก -->
+    <main class="main-content">
 
-        <!-- กล่องแสดงตัวเลข -->
-        <section>
-
+        <!-- ส่วนหัว -->
+        <header class="topbar">
             <div>
-                <h3>บุคลากรทั้งหมด</h3>
-                <p>1,250 คน</p>
+                <h1>Dashboard ภาพรวมองค์กร</h1>
+                <p>ระบบรายงานข้อมูลสารสนเทศ</p>
+            </div>
+            <div class="user-profile">
+                ผู้ดูแลระบบ
+            </div>
+        </header>
+
+        <!-- กล่องตัวเลข -->
+        <section class="summary">
+            <div class="stat-card blue">
+                <p>บุคลากรทั้งหมด</p>
+                <h2>1,250</h2>
+                <span>คน</span>
             </div>
 
-            <div>
-                <h3>หน่วยงานทั้งหมด</h3>
-                <p>85 หน่วยงาน</p>
+            <div class="stat-card green">
+                <p>หน่วยงานทั้งหมด</p>
+                <h2>85</h2>
+                <span>หน่วยงาน</span>
             </div>
 
-            <div>
-                <h3>บุคลากรชาย</h3>
-                <p>520 คน</p>
+            <div class="stat-card orange">
+                <p>บุคลากรชาย</p>
+                <h2>520</h2>
+                <span>คน</span>
             </div>
 
-            <div>
-                <h3>บุคลากรหญิง</h3>
-                <p>730 คน</p>
+            <div class="stat-card purple">
+                <p>บุคลากรหญิง</p>
+                <h2>730</h2>
+                <span>คน</span>
             </div>
-
         </section>
 
         <!-- ส่วนกราฟ -->
-        <section>
-            <h2>สถิติข้อมูลบุคลากร</h2>
-            <p>พื้นที่สำหรับแสดงกราฟในบทเรียนถัดไป</p>
+        <section class="chart-card">
+            <h2>สถิติบุคลากร</h2>
+            <p>จำนวนบุคลากรจำแนกตามประเภท</p>
+
+            <div class="bar-chart">
+                <div class="bar-item">
+                    <div class="bar" style="height:70%"></div>
+                    <span>ข้าราชการ</span>
+                </div>
+
+                <div class="bar-item">
+                    <div class="bar" style="height:45%"></div>
+                    <span>พนักงาน</span>
+                </div>
+
+                <div class="bar-item">
+                    <div class="bar" style="height:30%"></div>
+                    <span>ลูกจ้าง</span>
+                </div>
+
+                <div class="bar-item">
+                    <div class="bar" style="height:55%"></div>
+                    <span>อื่น ๆ</span>
+                </div>
+            </div>
         </section>
 
         <!-- ตารางข้อมูล -->
-        <section>
+        <section class="table-card">
             <h2>ข้อมูลหน่วยงาน</h2>
 
-            <table border="1">
-                <tr>
-                    <th>ลำดับ</th>
-                    <th>ชื่อหน่วยงาน</th>
-                    <th>จำนวนบุคลากร</th>
-                </tr>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ลำดับ</th>
+                        <th>ชื่อหน่วยงาน</th>
+                        <th>จำนวนบุคลากร</th>
+                    </tr>
+                </thead>
 
-                <tr>
-                    <td>1</td>
-                    <td>หน่วยงาน A</td>
-                    <td>120 คน</td>
-                </tr>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>หน่วยงาน A</td>
+                        <td>120 คน</td>
+                    </tr>
 
-                <tr>
-                    <td>2</td>
-                    <td>หน่วยงาน B</td>
-                    <td>85 คน</td>
-                </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>หน่วยงาน B</td>
+                        <td>85 คน</td>
+                    </tr>
 
-                <tr>
-                    <td>3</td>
-                    <td>หน่วยงาน C</td>
-                    <td>95 คน</td>
-                </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>หน่วยงาน C</td>
+                        <td>95 คน</td>
+                    </tr>
+                </tbody>
             </table>
         </section>
 
-    </main>
+        <footer>
+            © 2026 ระบบสารสนเทศองค์กร
+        </footer>
 
-    <footer>
-        <p>จัดทำโดย ระบบสารสนเทศองค์กร</p>
-    </footer>
+    </main>
+</div>
 
 </body>
 </html>
