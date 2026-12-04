@@ -244,3 +244,38 @@ footer {
         font-size: 10px;
     }
 }
+
+/* พื้นที่จัดวางกราฟ */
+.chart-section {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.chart-section .chart-card {
+    min-width: 0;
+    height: 380px;
+    margin-bottom: 0;
+}
+
+.chart-section .chart-card canvas {
+    width: 100% !important;
+    height: 280px !important;
+}
+
+/* กราฟเส้นให้เต็มความกว้าง */
+.chart-section .chart-card:last-child {
+    grid-column: 1 / -1;
+}
+
+/* ปรับหน้าจอมือถือ */
+@media (max-width: 700px) {
+    .chart-section {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-section .chart-card:last-child {
+        grid-column: auto;
+    }
+}
