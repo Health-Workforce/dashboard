@@ -1,36 +1,246 @@
 
+/* ตั้งค่าพื้นฐาน */
+* {
+    box-sizing: border-box;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f6f9;
     margin: 0;
-    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #263445;
 }
 
-header {
-    background-color: #164b83;
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* เมนูด้านซ้าย */
+.sidebar {
+    width: 240px;
+    background: #15365b;
     color: white;
-    padding: 20px;
+    padding: 25px 18px;
+    flex-shrink: 0;
 }
 
-nav {
-    background-color: white;
-    padding: 15px;
+.sidebar h2 {
+    font-size: 20px;
+    margin-bottom: 40px;
 }
 
-nav a {
-    margin-right: 20px;
+.menu-title {
+    color: #a9bdd4;
+    font-size: 13px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 14px;
+    margin: 8px 0;
+    color: white;
     text-decoration: none;
-    color: #164b83;
+    border-radius: 8px;
 }
 
-section {
-    background-color: white;
-    padding: 20px;
-    margin-top: 20px;
+.sidebar a:hover,
+.sidebar a.active {
+    background: #285987;
+}
+
+.sidebar-footer {
+    margin-top: 50px;
+    font-size: 12px;
+    color: #b9c8d8;
+}
+
+/* เนื้อหาหลัก */
+.main-content {
+    flex: 1;
+    padding: 30px;
+    min-width: 0;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.topbar h1 {
+    font-size: 26px;
+    margin: 0;
+}
+
+.topbar p {
+    color: #7b8794;
+}
+
+.user-profile {
+    background: white;
+    padding: 12px 18px;
     border-radius: 10px;
 }
 
+/* กล่องสรุปตัวเลข */
+.summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    padding: 22px;
+    border-radius: 12px;
+    color: white;
+    box-shadow: 0 3px 10px #00000010;
+}
+
+.stat-card p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.stat-card h2 {
+    font-size: 32px;
+    margin: 15px 0 5px;
+}
+
+.blue { background: #2878c7; }
+.green { background: #269b76; }
+.orange { background: #e99a35; }
+.purple { background: #8265c7; }
+
+/* กล่องกราฟและตาราง */
+.chart-card,
+.table-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 10px #00000008;
+}
+
+.chart-card p {
+    color: #8492a6;
+}
+
+/* กราฟแท่ง */
+.bar-chart {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    height: 240px;
+    padding-top: 20px;
+    border-bottom: 1px solid #ddd;
+    gap: 15px;
+}
+
+.bar-item {
+    height: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+}
+
+.bar {
+    width: 55%;
+    max-width: 65px;
+    min-height: 10px;
+    background: #3287d3;
+    border-radius: 7px 7px 0 0;
+}
+
+.bar-item span {
+    white-space: nowrap;
+}
+
+/* ตาราง */
+.table-card {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #e5eaf0;
+}
+
+th {
+    background: #f1f5f9;
+}
+
+/* ส่วนท้าย */
 footer {
     text-align: center;
-    margin-top: 30px;
+    color: #8492a6;
+    padding: 20px;
+}
+
+/* รองรับโทรศัพท์มือถือ */
+@media (max-width: 900px) {
+    .summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .sidebar h2 {
+        margin-bottom: 15px;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    .main-content {
+        padding: 15px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .topbar h1 {
+        font-size: 21px;
+    }
+
+    .summary {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .stat-card h2 {
+        font-size: 25px;
+    }
+
+    .bar-item {
+        font-size: 10px;
+    }
 }
