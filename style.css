@@ -300,3 +300,26 @@ footer {
     border-color: #3498db;
     box-shadow: 0 0 5px rgba(52, 152, 219, 0.2);
 }
+
+/* ระบบตัวกรองข้อมูล */
+.filter-box {
+    margin: 15px 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.filter-box label {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.filter-box select {
+    padding: 10px 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    background: white;
+    cursor: pointer;
+}
