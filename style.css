@@ -323,3 +323,19 @@ footer {
     background: white;
     cursor: pointer;
 }
+
+/* ปุ่มล้างตัวกรอง */
+#resetFilter {
+    padding: 10px 18px;
+    background-color: #64748b;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#resetFilter:hover {
+    background-color: #475569;
+}
