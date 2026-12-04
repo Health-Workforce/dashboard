@@ -153,3 +153,19 @@ staffFilter.addEventListener("change", filterDepartments);
 // เมื่อพิมพ์ค้นหา ให้ใช้ตัวกรองร่วมด้วย
 searchInput.addEventListener("keyup", filterDepartments);
 
+/* ระบบล้างตัวกรอง */
+const resetFilter = document.getElementById("resetFilter");
+
+resetFilter.addEventListener("click", function () {
+
+    // ล้างข้อความค้นหา
+    searchInput.value = "";
+
+    // คืนค่าตัวกรองเป็นทั้งหมด
+    staffFilter.value = "all";
+
+    // แสดงข้อมูลทุกแถว
+    filterDepartments();
+
+});
+
