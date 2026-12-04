@@ -107,3 +107,27 @@ new Chart(lineCanvas, {
     }
 });
 
+// ระบบค้นหาข้อมูลหน่วยงาน
+const searchInput = document.getElementById("searchInput");
+const departmentTable = document.getElementById("departmentTable");
+
+searchInput.addEventListener("keyup", function () {
+
+    const searchText = searchInput.value.toLowerCase();
+
+    const rows = departmentTable.querySelectorAll("tbody tr");
+
+    rows.forEach(function (row) {
+
+        const departmentName = row.cells[1].textContent.toLowerCase();
+
+        if (departmentName.includes(searchText)) {
+            row.style.display = "";
+        } else {
+            row.style.display = "none";
+        }
+
+    });
+
+});
+
