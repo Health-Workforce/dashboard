@@ -148,16 +148,38 @@ function filterDepartments() {
 }
 
 // เมื่อเปลี่ยนตัวกรอง ให้แสดงผลใหม่
-staffFilter.addEventListener("change", filterDepartments);
+if (staffFilter) {
+    staffFilter.addEventListener("change", filterDepartments);
+}
 
 // เมื่อพิมพ์ค้นหา ให้ใช้ตัวกรองร่วมด้วย
-searchInput.addEventListener("keyup", filterDepartments);
+if (searchInput) {
+    searchInput.addEventListener("input", filterDepartments);
+}
 
 /* ระบบล้างตัวกรอง */
 const resetFilter = document.getElementById("resetFilter");
 
-resetFilter.addEventListener("click", function () {
+if (resetFilter) {
 
+    resetFilter.addEventListener("click", function () {
+
+        // ล้างข้อความค้นหา
+        if (searchInput) {
+            searchInput.value = "";
+        }
+
+        // คืนค่าตัวกรองเป็นทั้งหมด
+        if (staffFilter) {
+            staffFilter.value = "all";
+        }
+
+        // แสดงข้อมูลใหม่
+        filterDepartments();
+
+    });
+
+}
     // ล้างข้อความค้นหา
     searchInput.value = "";
 
