@@ -178,7 +178,9 @@ async function loadWorkforceExcelFlexible() {
     try {
 
         // 1. อ่านไฟล์ Excel จาก GitHub
-        const response = await fetch("./workforce.xlsx");
+        const response = await fetch(
+    "https://health-workforce.github.io/dashboard/workforce.xlsx?v=2"
+);
 
         if (!response.ok) {
             throw new Error(
