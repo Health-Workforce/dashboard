@@ -114,22 +114,61 @@ const departmentTable = document.getElementById("departmentTable");
 // ระบบกรองจำนวนบุคลากร
 const staffFilter = document.getElementById("staffFilter");
 
+
 function filterDepartments() {
 
-    const searchText = searchInput.value.toLowerCase();
-    const filterValue = staffFilter.value;
+    const searchText = searchInput
+        ? searchInput.value.toLowerCase().trim()
+        : "";
+
+    const filterValue = staffFilter
+        ? staffFilter.value
+        : "all";
+
+    const departmentTable =
+        document.getElementById("departmentTable");
+
+    if (!departmentTable) {
+        console.error("ไม่พบตารางข้อมูลหน่วยงาน");
+        return;
+    }
+
+    // อ่านชื่อคอลัมน์จาก Excel
+    const headers = window.workforceExcelHeaders || [];
+
+    // ค้นหาตำแหน่งคอลัมน์ชื่อหน่วยงาน
+    const nameIndex = headers.findIndex(header =>
+        header.includes("ชื่อหน่วยงาน")
+    );
+
+    // ค้นหาตำแหน่งคอลัมน์จำนวนบุคลากร
+    const staffIndex = headers.findIndex(header =>
+        header.includes("จำนวนบุคลากรปัจจุบัน") ||
+        header.includes("จำนวนบุคลากร")
+    );
+
+    if (staffIndex === -1) {
+        console.error("ไม่พบคอลัมน์จำนวนบุคลากร");
+        return;
+    }
 
     const rows = departmentTable.querySelectorAll("tbody tr");
 
-    rows.forEach(function (row) {
+    rows.forEach(row => {
 
-        const departmentName = row.cells[1].textContent.toLowerCase();
+        const departmentName = nameIndex >= 0
+            ? row.cells[nameIndex].textContent.toLowerCase()
+            : "";
 
-        // แปลงจำนวนบุคลากรให้เป็นตัวเลข
-        const staffText = row.cells[2].textContent;
-        const staffCount = parseInt(staffText.replace(/[^0-9]/g, ""));
+        const staffText = row.cells[staffIndex].textContent;
 
-        const matchesSearch = departmentName.includes(searchText);
+        const staffCount = parseInt(
+            staffText.replace(/[^0-9]/g, ""),
+            10
+        ) || 0;
+
+        const matchesSearch =
+            departmentName.includes(searchText);
 
         let matchesFilter = true;
 
@@ -145,7 +184,10 @@ function filterDepartments() {
             matchesSearch && matchesFilter ? "" : "none";
 
     });
+
+    console.log("กรองข้อมูลหน่วยงานสำเร็จ");
 }
+
 
 // เมื่อเปลี่ยนตัวกรอง ให้แสดงผลใหม่
 if (staffFilter) {
