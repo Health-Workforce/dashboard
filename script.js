@@ -237,7 +237,7 @@ async function loadWorkforceExcelFlexible() {
         console.log(data);
 
         console.log("จำนวนหน่วยงาน:", data.length);
-
+        displayWorkforceTable();
         return data;
 
     } catch (error) {
@@ -252,4 +252,70 @@ async function loadWorkforceExcelFlexible() {
 
 // เริ่มอ่านข้อมูล Excel
 loadWorkforceExcelFlexible();
+
+// ==========================================
+// บทที่ 7.4.2 แสดงข้อมูล Excel ใน Dashboard
+// ==========================================
+
+function displayWorkforceTable() {
+
+    const headers = window.workforceExcelHeaders;
+    const data = window.workforceExcelData;
+
+    // ตรวจสอบว่ามีข้อมูลหรือไม่
+    if (!headers || !data) {
+        console.error("ไม่พบข้อมูล Excel");
+        return;
+    }
+
+    // เลือกส่วนหัวตารางและเนื้อหาตาราง
+    const tableHead = document.getElementById("departmentHead");
+    const tableBody = document.getElementById("departmentBody");
+
+    if (!tableHead || !tableBody) {
+        console.error("ไม่พบส่วนหัวตารางหรือเนื้อหาตาราง");
+        return;
+    }
+
+    // สร้างหัวตารางจากชื่อคอลัมน์ใน Excel
+    tableHead.innerHTML = "";
+
+    const headerRow = document.createElement("tr");
+
+    headers.forEach(header => {
+
+        const th = document.createElement("th");
+
+        th.textContent = header;
+
+        headerRow.appendChild(th);
+
+    });
+
+    tableHead.appendChild(headerRow);
+
+    // สร้างข้อมูลในแต่ละแถว
+    tableBody.innerHTML = "";
+
+    data.forEach(item => {
+
+        const row = document.createElement("tr");
+
+        headers.forEach(header => {
+
+            const cell = document.createElement("td");
+
+            cell.textContent = item[header] ?? "";
+
+            row.appendChild(cell);
+
+        });
+
+        tableBody.appendChild(row);
+
+    });
+
+    console.log("แสดงข้อมูล Excel ในตารางสำเร็จ");
+
+}
 
