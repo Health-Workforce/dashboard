@@ -169,3 +169,85 @@ resetFilter.addEventListener("click", function () {
 
 });
 
+// ==========================================
+// บทที่ 7.3 ระบบอ่านข้อมูล Excel แบบยืดหยุ่น
+// ==========================================
+
+async function loadWorkforceExcelFlexible() {
+
+    try {
+
+        // 1. อ่านไฟล์ Excel จาก GitHub
+        const response = await fetch("./workforce.xlsx");
+
+        if (!response.ok) {
+            throw new Error(
+                "ไม่พบไฟล์ workforce.xlsx (" +
+                response.status + ")"
+            );
+        }
+
+        // 2. แปลงไฟล์เป็นข้อมูลที่ JavaScript อ่านได้
+        const arrayBuffer = await response.arrayBuffer();
+
+        const workbook = XLSX.read(arrayBuffer, {
+            type: "array"
+        });
+
+        // 3. เลือกชีตข้อมูลกำลังคน
+        const sheet = workbook.Sheets["ข้อมูลกำลังคน"];
+
+        if (!sheet) {
+            throw new Error("ไม่พบชีตข้อมูลกำลังคน");
+        }
+
+        // 4. อ่านข้อมูลทั้งหมด
+        const rows = XLSX.utils.sheet_to_json(sheet, {
+            header: 1,
+            defval: ""
+        });
+
+        if (rows.length === 0) {
+            throw new Error("ไม่พบข้อมูลใน Excel");
+        }
+
+        // 5. อ่านชื่อคอลัมน์จากแถวแรก
+        const headers = rows[0].map(value =>
+            String(value).trim()
+        );
+
+        // 6. แปลงข้อมูลเป็นรายการหน่วยงาน
+        const data = XLSX.utils.sheet_to_json(sheet, {
+            defval: ""
+        });
+
+        // 7. เก็บข้อมูลไว้เพื่อใช้งานใน Dashboard
+        window.workforceExcelHeaders = headers;
+        window.workforceExcelData = data;
+
+        // 8. แสดงผลตรวจสอบใน Console
+        console.log("===== อ่าน Excel สำเร็จ =====");
+
+        console.log("ชื่อคอลัมน์ทั้งหมด:");
+        console.log(headers);
+
+        console.log("ข้อมูลหน่วยงาน:");
+        console.log(data);
+
+        console.log("จำนวนหน่วยงาน:", data.length);
+
+        return data;
+
+    } catch (error) {
+
+        console.error("เกิดข้อผิดพลาดในการอ่าน Excel:", error);
+
+        return [];
+
+    }
+
+}
+
+// เริ่มอ่านข้อมูล Excel
+loadWorkforceExcelFlexible();
+
