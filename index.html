@@ -115,68 +115,37 @@
             </div>
         </section>
 
-        <!-- ตารางข้อมูล -->
-        <section class="table-card">
-          <h2>ข้อมูลหน่วยงาน</h2>
+<!-- ตารางข้อมูล -->
+<section class="table-card">
+    <h2>ข้อมูลหน่วยงาน</h2>
 
-<table id="departmentTable">
-    <thead>
-        <tr>
-            <th>ลำดับ</th>
-            <th>ชื่อหน่วยงาน</th>
-            <th>จำนวนบุคลากร</th>
-        </tr>
-    </thead>
+    <div class="filter-box">
+        <label for="staffFilter">กรองตามจำนวนบุคลากร:</label>
 
-    <tbody id="departmentBody">
-    </tbody>
-</table>
-            
-<div class="filter-box">
-    <label for="staffFilter">กรองตามจำนวนบุคลากร:</label>
+        <select id="staffFilter">
+            <option value="all">ทั้งหมด</option>
+            <option value="under90">น้อยกว่า 90 คน</option>
+            <option value="90up">90 คนขึ้นไป</option>
+            <option value="100up">100 คนขึ้นไป</option>
+        </select>
 
-    <select id="staffFilter">
-        <option value="all">ทั้งหมด</option>
-        <option value="under90">น้อยกว่า 90 คน</option>
-        <option value="90up">90 คนขึ้นไป</option>
-        <option value="100up">100 คนขึ้นไป</option>
-    </select>
-    
-    <button type="button" id="resetFilter">
-    ล้างตัวกรอง
-</button>
-</div>
+        <button type="button" id="resetFilter">
+            ล้างตัวกรอง
+        </button>
+    </div>
 
-            <table id="departmentTable">
-                <thead>
-                    <tr>
-                        <th>ลำดับ</th>
-                        <th>ชื่อหน่วยงาน</th>
-                        <th>จำนวนบุคลากร</th>
-                    </tr>
-                </thead>
+    <div class="table-container">
+        <table id="departmentTable">
+            <thead id="departmentHead">
+            </thead>
 
-                <tbody>
-                    <tr>
-                        <td>1</td>
-                        <td>หน่วยงาน A</td>
-                        <td>120 คน</td>
-                    </tr>
+            <tbody id="departmentBody">
+            </tbody>
+        </table>
+    </div>
+</section>
 
-                    <tr>
-                        <td>2</td>
-                        <td>หน่วยงาน B</td>
-                        <td>85 คน</td>
-                    </tr>
-
-                    <tr>
-                        <td>3</td>
-                        <td>หน่วยงาน C</td>
-                        <td>95 คน</td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
+        
 
         <footer>
             © 2026 ระบบสารสนเทศองค์กร
